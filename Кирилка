@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СИСТЕМА</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  
+  .screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background-color: #000;
+  }
+
+  .screen.active { display: flex; }
+
+  /* Экран 1 */
+  #screen1 h2 { color: #fff; font-size: 3rem; margin-bottom: 30px; text-shadow: 0 0 15px #fff; letter-spacing: 5px; }
+  #startBtn {
+    background: #ff0033; color: #fff; border: none; padding: 15px 40px;
+    font-size: 1.5rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+    box-shadow: 0 0 25px #ff0033; animation: pulse 1s infinite alternate;
+  }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+  /* Экран 2 */
+  #screen2 img {
+    max-width: 90%; max-height: 65vh; border: 3px solid #0f0;
+    box-shadow: 0 0 30px #0f0; object-fit: contain; margin-bottom: 20px;
+  }
+  #screen2 h1 {
+    color: #ff0033; font-size: 2rem; text-transform: uppercase; 
+    text-shadow: 0 0 20px #ff0033; padding: 0 10px;
+  }
+
+  /* Экран 3 */
+  #screen3 { background: #000; }
+  #bgVideo {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.4; z-index: 1;
+  }
+  .locker-overlay {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.6);
+  }
+  .locker-overlay h1 {
+    color: #fff; font-size: 3rem; font-weight: 900; letter-spacing: 3px;
+    text-shadow: 0 0 10px #0ff, 0 0 30px #0ff; margin-bottom: 15px;
+  }
+  .locker-overlay p { color: #ff0033; font-size: 1.2rem; font-weight: bold; }
+  .fake-input {
+    margin-top: 30px; width: 80%; max-width: 300px; padding: 15px;
+    background: #111; border: 2px solid #333; border-radius: 5px;
+    color: #0f0; text-align: center; font-size: 1rem; font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Экран 1 -->
+  <div id="screen1" class="screen active">
+    <h2>СТОЙ</h2>
+    <button id="startBtn">НАЖМИ СЮДА</button>
+  </div>
+
+  <!-- Экран 2 -->
+  <div id="screen2" class="screen">
+    <!-- Вставлена твоя картинка (сохранена на временный хостинг, чтобы не было багов) -->
+    <img src="https://i.ibb.co/68Z99yX/image.jpg" alt="Кирилл">
+    <h1>Кирилл лох ебаный</h1>
+  </div>
+
+  <!-- Экран 3 -->
+  <div id="screen3" class="screen">
+    <video id="bgVideo" autoplay loop muted playsinline>
+      <!-- Ссылка на видео из твоего TikTok -->
+      <source src="https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-pve-0037c001/o4cAgCAIRLgQeAIzRFIeAAvGqKAAEwBNAfEQAQ/" type="video/mp4">
+    </video>
+    <div class="locker-overlay">
+      <h1>WINDOWS LOCKER</h1>
+      <p>Система заблокирована. Доступ запрещен.</p>
+      <input type="text" class="fake-input" placeholder="Введите пароль..." readonly>
+    </div>
+  </div>
+
+<script>
+  const screen1 = document.getElementById('screen1');
+  const screen2 = document.getElementById('screen2');
+  const screen3 = document.getElementById('screen3');
+  const startBtn = document.getElementById('startBtn');
+
+  startBtn.addEventListener('click', () => {
+    // Переход на экран 2
+    screen1.classList.remove('active');
+    screen2.classList.add('active');
+
+    // Через 3 секунды переход на экран 3
+    setTimeout(() => {
+      screen2.classList.remove('active');
+      screen3.classList.add('active');
+      
+      // Запускаем видео (на случай если браузер заблокировал автоплей)
+      const vid = document.getElementById('bgVideo');
+      if (vid) {
+        vid.play().catch(e => console.log("Видео не запустилось: ", e));
+      }
+    }, 3000); // 3000 миллисекунд = 3 секунды
+  });
+</script>
+</body>
+</html>
