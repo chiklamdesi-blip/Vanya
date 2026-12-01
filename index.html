@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СИСТЕМА</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: crosshair;
+  }
+  .wrap { padding: 20px; }
+  h1 {
+    font-size: clamp(2.5rem, 10vw, 7rem);
+    letter-spacing: 0.1em;
+    color: #ff0033;
+    text-shadow: 0 0 20px #ff0033, 0 0 60px #ff0033;
+    animation: flicker 0.15s infinite alternate;
+  }
+  p {
+    margin-top: 30px;
+    font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+    color: #0f0;
+    text-shadow: 0 0 10px #0f0;
+  }
+  .sub { color: #555; margin-top: 12px; font-size: 0.9rem; }
+  @keyframes flicker {
+    0% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0.85; transform: translateX(2px); }
+  }
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+  }
+  .glitch::before { color: #0ff; z-index: -1; animation: shift 0.3s infinite; }
+  .glitch::after  { color: #f0f; z-index: -2; animation: shift 0.3s infinite reverse; }
+  @keyframes shift {
+    0% { transform: translate(-3px, 2px); }
+    50% { transform: translate(3px, -2px); }
+    100% { transform: translate(-2px, -2px); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="glitch" data-text="ВАС ВЗЛОМАЛИ">ВАС ВЗЛОМАЛИ</span></h1>
+  <p>Ваше устройство скомпрометировано.</p>
+  <p class="sub">IP: <span id="ip">...</span> | Браузер: <span id="ua">...</span></p>
+</div>
+<script>
+  document.getElementById('ua').textContent = navigator.userAgent.slice(0, 60) + '...';
+  fetch('https://api.ipify.org?format=json')
+    .then(r => r.json())
+    .then(d => document.getElementById('ip').textContent = d.ip)
+    .catch(() => document.getElementById('ip').textContent = 'скрыт');
+</script>
+</body>
+</html>
